@@ -1,0 +1,24 @@
+version: "3.9"
+services:
+    frontend:
+        build: ./frontend
+        container_name: frontend_v2
+        ports:
+           - "5173:5173"
+        volumes:
+           - frontend_data:/frontend/data
+    backend:
+       build: ./backend
+       container_name: backend_v2
+       ports:
+          - "5000:5000"
+       environment:
+         DB_HOST: 13.203.20.237
+         DB_USER: todo
+         DB_PASSWORD: 12345678
+         DB_DATABASE: todoapp  
+       depends_on: 
+          - frontend
+
+volumes:
+   frontend_data:
